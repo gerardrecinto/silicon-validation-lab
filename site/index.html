@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Silicon Validation Lab</title>
+<meta name="description" content="Firmware validation scheduling with simulated devices and real QEMU firmware boots">
+<style>
+body{font:17px/1.55 system-ui,sans-serif;max-width:52rem;margin:0 auto;padding:1rem;color:#111}
+a{color:#0645ad}.cta{display:inline-block;background:#1a56c4;color:#fff;padding:.7rem 1.1rem;border-radius:.5rem;text-decoration:none;font-weight:700}
+.note{background:#fff1c2;padding:.5rem .75rem;border-radius:.4rem}ol.flow{display:flex;flex-wrap:wrap;gap:.5rem;padding:0;list-style:none}
+ol.flow li{border:1px solid #888;border-radius:.4rem;padding:.3rem .6rem}table{border-collapse:collapse}td,th{border:1px solid #ccc;padding:.3rem .6rem;text-align:left}
+</style>
+</head>
+<body>
+<h1>Silicon Validation Lab</h1>
+<p>Runs a firmware build across voltage, temperature and process corner, and rejects it if it got slower than the last good one.</p>
+<p><a class="cta" href="demo/">Open the demo</a></p>
+<p class="note">Devices and measurements are simulated. Firmware boots are real, on QEMU Cortex-M3. No physical silicon.</p>
+<h2>In the demo</h2>
+<p>Two builds. The second is 6% slower on purpose. The gate rejects it: click a red cell to see the log line behind the suggested cause.</p>
+<ol class="flow"><li>pick a build</li><li>queue 28 runs</li><li>agents claim with a lease</li><li>set the bench or boot QEMU</li><li>sign the result</li><li>compare with known-good</li><li>promote or reject</li></ol>
+<h2>Evidence</h2>
+<table>
+<tr><th>claim</th><th>check</th></tr>
+<tr><td>one run goes to one device</td><td>8 threads race on real PostgreSQL</td></tr>
+<tr><td>dead agent does not lose work</td><td>lease expiry requeues, late result refused</td></tr>
+<tr><td>firmware really boots</td><td>25 of 25 on-target tests read from the UART</td></tr>
+<tr><td>triage is honest</td><td>2 of 12 held-out logs classified, 10 left unknown, 0 wrong</td></tr>
+<tr><td>Windows agent code works</td><td>unit tests on windows-latest</td></tr>
+</table>
+<p><a href="https://github.com/gerardrecinto/silicon-validation-lab">Code</a> ·
+<a href="https://github.com/gerardrecinto/silicon-validation-lab/actions">CI runs</a> ·
+<a href="https://github.com/gerardrecinto/silicon-validation-lab/blob/main/docs/DESIGN.md">Design and trade-offs</a></p>
+</body>
+</html>
