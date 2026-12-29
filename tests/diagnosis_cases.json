@@ -1,0 +1,29 @@
+{
+ "note": "Synthetic logs. rule_cases were written alongside the rules, so passing them only guards against regressions. held_out were written without looking at the patterns and show what the rules miss.",
+ "rule_cases": [
+  {"label": "firmware", "log": "boot ok\nHardFault handler entered"},
+  {"label": "communication", "log": "UART timeout waiting for banner"},
+  {"label": "equipment", "log": "handler jam at load station"},
+  {"label": "electrical_thermal", "log": "thermal alarm: 131 C"},
+  {"label": "network", "log": "curl: Connection refused"},
+  {"label": "database", "log": "psycopg.OperationalError"},
+  {"label": "os", "log": "write failed: No space left on device"},
+  {"label": "runner", "log": "lease expired for agent 3"},
+  {"label": "infrastructure", "log": "toolchain missing: qemu-system-arm"},
+  {"label": "unknown", "log": "something odd happened"}
+ ],
+ "held_out": [
+  {"label": "firmware", "log": "assertion failed in dma.c line 88"},
+  {"label": "firmware", "log": "kernel panic - not syncing"},
+  {"label": "communication", "log": "serial port returned garbage characters"},
+  {"label": "equipment", "log": "chamber door ajar, profile paused"},
+  {"label": "electrical_thermal", "log": "die temp 128C exceeds limit"},
+  {"label": "network", "log": "ssh: connect to host lab7 port 22: No route to host"},
+  {"label": "database", "log": "FATAL: remaining connection slots are reserved"},
+  {"label": "os", "log": "OSError: [Errno 24] Too many open files"},
+  {"label": "runner", "log": "Jenkins node went offline during the build"},
+  {"label": "infrastructure", "log": "pull access denied for lab/toolchain image"},
+  {"label": "unknown", "log": "run stopped by user"},
+  {"label": "network", "log": "Temporary failure in name resolution"}
+ ]
+}
